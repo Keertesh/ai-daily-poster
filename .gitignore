@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+*.log
+# Never commit local secrets — they live in ~/.ai_daily_poster/
+linkedin_credentials.json
+state.json

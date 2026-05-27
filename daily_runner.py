@@ -36,8 +36,9 @@ STATE_FILE = STATE_DIR / "state.json"
 DRAFTS_DIR = STATE_DIR / "drafts"
 LOG_FILE   = STATE_DIR / "run.log"
 
-# Ignore this folder itself when scanning (the poster shouldn't post about itself)
+# Folders that should never be posted about (utility repos, not AI projects)
 SELF_NAME = Path(__file__).resolve().parent.name
+EXCLUDED_NAMES = {SELF_NAME, "ai-project-creator"}
 
 
 # ── State helpers ─────────────────────────────────────────────────────────────
@@ -108,8 +109,8 @@ def main():
         return 1
 
     found = scan(args.watch_dir, state, since_hours=24)
-    new_repos     = [m for m in found["new_repos"]     if m["name"] != SELF_NAME]
-    updated_repos = [m for m in found["updated_repos"] if m["name"] != SELF_NAME]
+    new_repos     = [m for m in found["new_repos"]     if m["name"] not in EXCLUDED_NAMES]
+    updated_repos = [m for m in found["updated_repos"] if m["name"] not in EXCLUDED_NAMES]
     log(f"Scan: {len(new_repos)} new, {len(updated_repos)} updated repo(s)")
 
     # ── Auto-create GitHub repos for new local folders missing a remote ──────

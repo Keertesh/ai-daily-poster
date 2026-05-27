@@ -114,13 +114,28 @@ def _detect_languages(repo: Path) -> list:
     return [k for k, _ in sorted(counts.items(), key=lambda kv: -kv[1])][:4]
 
 
+def latest_commit_timestamp(repo: Path) -> float:
+    """Return the Unix timestamp of the most recent commit (0.0 if unavailable)."""
+    try:
+        r = subprocess.run(
+            ["git", "-C", str(repo), "log", "-1", "--format=%ct"],
+            capture_output=True, text=True, timeout=5,
+        )
+        if r.returncode == 0 and r.stdout.strip():
+            return float(r.stdout.strip())
+    except Exception:
+        pass
+    return 0.0
+
+
 def repo_metadata(repo: Path) -> dict:
     return {
-        "path":        str(repo),
-        "name":        repo.name,
-        "description": _readme_description(repo / "README.md"),
-        "languages":   _detect_languages(repo),
-        "remote_url":  git_remote_url(repo),
+        "path":             str(repo),
+        "name":             repo.name,
+        "description":      _readme_description(repo / "README.md"),
+        "languages":        _detect_languages(repo),
+        "remote_url":       git_remote_url(repo),
+        "commit_timestamp": latest_commit_timestamp(repo),
     }
 
 
@@ -158,5 +173,12 @@ def scan(watch_dir: Path, state: dict, since_hours: int = 24) -> dict:
             if commits:
                 meta["commits"] = commits
                 updated_repos.append(meta)
+
+    # Sort new repos newest-first so today's auto-generated project
+    # always beats stale repos that were never pushed.
+    new_repos.sort(key=lambda m: m.get("commit_timestamp", 0), reverse=True)
+
+    # Sort updated repos by commit count (most active first).
+    updated_repos.sort(key=lambda m: len(m.get("commits", [])), reverse=True)
 
     return {"new_repos": new_repos, "updated_repos": updated_repos}

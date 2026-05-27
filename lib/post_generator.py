@@ -19,94 +19,146 @@ CORE_HASHTAGS = [
 
 TOPIC_HASHTAGS = {
     # Computer vision / face
-    "face":        ["ComputerVision", "FaceRecognition", "FacialDetection"],
-    "vision":      ["ComputerVision", "ImageProcessing"],
-    "emotion":     ["EmotionAI", "AffectiveComputing"],
-    "track":       ["ObjectTracking"],
-    "image":       ["ComputerVision", "ImageProcessing"],
-    "opencv":      ["OpenCV"],
-    "mediapipe":   ["MediaPipe", "GoogleAI"],
-    "insightface": ["DeepLearning", "FaceRecognition"],
-    "onnx":        ["ONNX"],
+    "face":          ["ComputerVision", "FaceRecognition", "FacialDetection"],
+    "vision":        ["ComputerVision", "ImageProcessing"],
+    "emotion":       ["EmotionAI", "AffectiveComputing"],
+    "track":         ["ObjectTracking"],
+    "image":         ["ComputerVision", "ImageProcessing"],
+    "opencv":        ["OpenCV"],
+    "mediapipe":     ["MediaPipe", "GoogleAI"],
+    "insightface":   ["DeepLearning", "FaceRecognition"],
+    "onnx":          ["ONNX"],
+    "color":         ["ComputerVision", "ImageProcessing"],
+    "background":    ["ComputerVision", "Segmentation"],
+    "object":        ["ObjectDetection", "ComputerVision"],
+    "ocr":           ["OCR", "DocumentAI"],
+    "pose":          ["PoseEstimation", "MediaPipe"],
+    "gesture":       ["GestureRecognition", "ComputerVision"],
 
     # Speech / audio
-    "voice":       ["VoiceAI", "SpeechRecognition"],
-    "speech":      ["SpeechRecognition", "NLP"],
-    "audio":       ["AudioProcessing"],
-    "whisper":     ["Whisper", "SpeechRecognition"],
+    "voice":         ["VoiceAI", "SpeechRecognition"],
+    "speech":        ["SpeechRecognition", "NLP"],
+    "audio":         ["AudioProcessing"],
+    "whisper":       ["Whisper", "SpeechRecognition"],
+    "bpm":           ["MusicAI", "AudioProcessing"],
+    "music":         ["MusicAI", "AudioProcessing"],
 
     # NLP / LLM / generative
-    "llm":         ["LLM", "GenerativeAI"],
-    "gpt":         ["GPT", "GenerativeAI"],
-    "claude":      ["GenerativeAI", "Anthropic"],
-    "agent":       ["AIAgents", "AgenticAI"],
-    "rag":         ["RAG", "VectorDB"],
-    "embedding":   ["VectorEmbeddings"],
-    "chatbot":     ["Chatbots", "ConversationalAI"],
-    "nlp":         ["NLP"],
+    "llm":           ["LLM", "GenerativeAI"],
+    "gpt":           ["GPT", "GenerativeAI"],
+    "claude":        ["GenerativeAI", "Anthropic"],
+    "agent":         ["AIAgents", "AgenticAI"],
+    "rag":           ["RAG", "VectorDB"],
+    "embedding":     ["VectorEmbeddings"],
+    "chatbot":       ["Chatbots", "ConversationalAI"],
+    "nlp":           ["NLP", "TextAnalysis"],
+    "sentiment":     ["SentimentAnalysis", "NLP"],
+    "summariz":      ["TextSummarization", "NLP"],
+    "keyword":       ["KeywordExtraction", "NLP"],
+    "grammar":       ["NLP", "WritingTools"],
+    "readability":   ["NLP", "Education"],
+    "quiz":          ["Education", "NLP"],
+    "flashcard":     ["Education", "NLP"],
+    "resume":        ["HRAI", "NLP"],
+    "phishing":      ["Cybersecurity", "MLSecurity"],
+    "password":      ["Cybersecurity", "Security"],
+    "spam":          ["EmailAI", "Classification"],
+    "fake":          ["FakeNewsDetection", "NLP"],
+    "clickbait":     ["MediaAnalysis", "NLP"],
+    "plagiarism":    ["NLP", "Education"],
+    "translate":     ["NLP", "Translation"],
 
     # ML general
-    "ml":          ["MachineLearning"],
-    "neural":      ["NeuralNetworks", "DeepLearning"],
-    "pytorch":     ["PyTorch", "DeepLearning"],
-    "tensorflow":  ["TensorFlow", "DeepLearning"],
-    "model":       ["MachineLearning"],
-    "train":       ["MLOps", "MachineLearning"],
+    "ml":            ["MachineLearning"],
+    "neural":        ["NeuralNetworks", "DeepLearning"],
+    "pytorch":       ["PyTorch", "DeepLearning"],
+    "tensorflow":    ["TensorFlow", "DeepLearning"],
+    "sklearn":       ["MachineLearning", "ScikitLearn"],
+    "scikit":        ["MachineLearning", "ScikitLearn"],
+    "model":         ["MachineLearning"],
+    "train":         ["MLOps", "MachineLearning"],
+    "cluster":       ["UnsupervisedML", "Clustering"],
+    "anomaly":       ["AnomalyDetection", "MachineLearning"],
+    "forecast":      ["Forecasting", "TimeSeries"],
+    "recommend":     ["RecommenderSystems", "MachineLearning"],
 
-    # Data / infra
-    "data":        ["DataScience"],
-    "pipeline":    ["DataEngineering"],
-    "automation":  ["Automation"],
-    "api":         ["APIs"],
+    # Data science
+    "data":          ["DataScience"],
+    "pandas":        ["DataScience", "Pandas"],
+    "csv":           ["DataAnalysis", "DataScience"],
+    "correlation":   ["DataScience", "Statistics"],
+    "pipeline":      ["DataEngineering"],
+    "visualiz":      ["DataVisualization"],
+
+    # Developer tools
+    "github":        ["GitHub", "DeveloperTools"],
+    "git":           ["Git", "DeveloperTools"],
+    "code":          ["DeveloperTools", "SoftwareEngineering"],
+    "sql":           ["SQL", "DatabaseAI"],
+    "api":           ["APIs", "DeveloperTools"],
+    "test":          ["Testing", "DeveloperTools"],
+    "log":           ["DevOps", "Monitoring"],
 
     # UI / app / web
-    "react":       ["React", "WebDevelopment"],
-    "next":        ["NextJS", "WebDevelopment"],
-    "web":         ["WebDevelopment"],
-    "game":        ["GameDev", "Python"],
-    "cli":         ["CLI"],
-    "scraper":     ["WebScraping"],
+    "react":         ["React", "WebDevelopment"],
+    "next":          ["NextJS", "WebDevelopment"],
+    "web":           ["WebDevelopment"],
+    "game":          ["GameDev", "Python"],
+    "cli":           ["CLI"],
+    "scraper":       ["WebScraping"],
+    "automation":    ["Automation", "Productivity"],
+
+    # Science / health
+    "plant":         ["AgriTech", "ComputerVision"],
+    "math":          ["MathAI", "Education"],
+    "chess":         ["GameAI", "Strategy"],
+    "stock":         ["FinTech", "SentimentAnalysis"],
+    "arxiv":         ["ResearchAI", "AcademicAI"],
 }
 
 
-# ── Templates ────────────────────────────────────────────────────────────────
+# ── Post templates ────────────────────────────────────────────────────────────
 UPDATE_OPENINGS = [
-    "Day {day} of getting my hands dirty with AI.",
-    "Another day, another AI experiment.",
-    "Shipping more updates to my open-source AI project today.",
-    "Quick build-in-public update.",
-    "Day {day} on the AI grind — small but satisfying progress.",
-    "Pushed a fresh batch of improvements today.",
+    "Day {day} of building in public with AI.",
+    "Day {day} on the AI grind — shipped some real improvements today.",
+    "Another day, another meaningful update to my AI project.",
+    "Build-in-public update — Day {day}.",
+    "Pushing consistent updates. Day {day} in the books.",
+    "Day {day}: small but satisfying progress on my open-source AI project.",
 ]
 
 NEW_PROJECT_OPENINGS = [
-    "Launching a brand-new AI project today.",
-    "Just open-sourced my newest AI experiment.",
-    "Hot off the press — a new public repo from me.",
-    "Today I'm open-sourcing something I've been hacking on.",
+    "🚀 Shipped a brand-new open-source AI project today.",
+    "Just pushed a new AI project to GitHub — built this from scratch.",
+    "New day, new AI project. Here's what I built today:",
+    "Open-sourcing another AI experiment — this one's a good one.",
+    "Day {day} of building AI in public. New project just dropped.",
+    "Building AI tools daily. Here's today's release:",
 ]
 
 CLOSERS = [
-    "Stay tuned for more daily AI experiments.",
-    "More to come tomorrow.",
-    "Building daily, sharing publicly. Stay tuned.",
-    "If you fork it or build something on top, let me know.",
-    "Following up with more tomorrow. Feel free to tinker.",
-    "Plenty more in the pipeline — follow along if you're into this kind of thing.",
+    "Star the repo if it's useful — building daily, sharing publicly. 🛠️",
+    "More AI projects dropping daily. Follow along if you're curious.",
+    "Fork it, break it, build something cooler on top. Open source ✨",
+    "New project dropping every day. Stay tuned.",
+    "Feedback welcome — what would you add to this?",
+    "Part of my daily build-in-public challenge. More tomorrow. 💪",
 ]
 
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
-def _pick_hashtags(blob: str, count: int = 8) -> list:
+def _pick_hashtags(blob: str, count: int = 10) -> list:
     """Return a deduped, shuffled hashtag list relevant to the blob."""
     tags = set(CORE_HASHTAGS)
     low  = blob.lower()
     for keyword, ts in TOPIC_HASHTAGS.items():
         if keyword in low:
             tags.update(ts)
-    out = list(tags)
-    random.shuffle(out)
-    return out[:count]
+    # Always cap extras randomly so posts don't all look the same
+    extras = [t for t in tags if t not in CORE_HASHTAGS]
+    random.shuffle(extras)
+    final = CORE_HASHTAGS + extras
+    return final[:count]
 
 
 def _github_url(remote: str | None) -> str | None:
@@ -128,51 +180,74 @@ def _format_commit(subject: str) -> str:
     return s
 
 
+def _clean_name(name: str) -> str:
+    """Convert kebab-case repo name to Title Case."""
+    return " ".join(w.capitalize() for w in name.replace("-", " ").replace("_", " ").split())
+
+
 # ── Generators ───────────────────────────────────────────────────────────────
 def generate_update_post(meta: dict, day_number: int) -> str:
-    name    = meta["name"]
+    name    = _clean_name(meta["name"])
     commits = (meta.get("commits") or [])[:5]
     url     = _github_url(meta.get("remote_url"))
+    desc    = meta.get("description", "")
 
-    parts = [random.choice(UPDATE_OPENINGS).format(day=day_number), ""]
-    parts.append(f"Today's improvements to {name}:")
+    opening = random.choice(UPDATE_OPENINGS).format(day=day_number)
+    parts   = [opening, ""]
+
+    if desc:
+        parts.append(f"Working on: {name}")
+        parts.append(f"{desc[:180]}")
+    else:
+        parts.append(f"Today's updates to {name}:")
+
     parts.append("")
+    parts.append("What changed:")
     for c in commits:
-        parts.append(f"- {_format_commit(c['subject'])}")
+        parts.append(f"▸ {_format_commit(c['subject'])}")
     parts.append("")
+
     if url:
-        parts.append(f"Repo: {url}")
+        parts.append(f"👉 {url}")
         parts.append("")
     parts.append(random.choice(CLOSERS))
     parts.append("")
 
-    blob = " ".join([name, meta.get("description", "")]
-                    + [c["subject"] for c in commits])
-    parts.append(" ".join(f"#{t}" for t in _pick_hashtags(blob, count=8)))
+    blob = " ".join([meta["name"], desc] + [c["subject"] for c in commits])
+    parts.append(" ".join(f"#{t}" for t in _pick_hashtags(blob, count=10)))
     return "\n".join(parts)
 
 
-def generate_new_project_post(meta: dict) -> str:
-    name  = meta["name"]
-    desc  = meta.get("description", "")
-    langs = meta.get("languages", [])
-    url   = _github_url(meta.get("remote_url"))
+def generate_new_project_post(meta: dict, day_number: int = 0) -> str:
+    raw_name = meta["name"]
+    name     = _clean_name(raw_name)
+    desc     = meta.get("description", "")
+    langs    = meta.get("languages", [])
+    url      = _github_url(meta.get("remote_url"))
 
-    parts = [random.choice(NEW_PROJECT_OPENINGS), ""]
-    parts.append(f"-> {name}")
+    opening = random.choice(NEW_PROJECT_OPENINGS).format(day=day_number or "?")
+    parts   = [opening, ""]
+    parts.append(f"📦 {name}")
+
     if desc:
         parts.append("")
+        # Wrap long descriptions to keep post readable
+        if len(desc) > 220:
+            desc = desc[:217].rstrip() + "..."
         parts.append(desc)
+
     if langs:
         parts.append("")
-        parts.append(f"Built with: {', '.join(langs)}")
+        parts.append(f"🛠 Built with: {' · '.join(langs)}")
+
     parts.append("")
     if url:
-        parts.append(f"Try it: {url}")
+        parts.append(f"🔗 {url}")
         parts.append("")
+
     parts.append(random.choice(CLOSERS))
     parts.append("")
 
-    blob = f"{name} {desc} {' '.join(langs)}"
+    blob = f"{raw_name} {desc} {' '.join(langs)}"
     parts.append(" ".join(f"#{t}" for t in _pick_hashtags(blob, count=10)))
     return "\n".join(parts)

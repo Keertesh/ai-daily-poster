@@ -133,12 +133,13 @@ def main():
 
     publishable_new = [m for m in new_repos if m.get("remote_url")]
     if publishable_new:
-        target       = publishable_new[0]
-        post_text    = generate_new_project_post(target)
+        target    = publishable_new[0]
+        state["day_counter"] = state.get("day_counter", 0) + 1
+        post_text    = generate_new_project_post(target, day_number=state["day_counter"])
         post_kind    = "new-project"
         posted_about = target["path"]
     elif updated_repos:
-        target       = max(updated_repos, key=lambda m: len(m.get("commits") or []))
+        target    = updated_repos[0]   # already sorted by commit count
         state["day_counter"] = state.get("day_counter", 0) + 1
         post_text    = generate_update_post(target, state["day_counter"])
         post_kind    = "update"
@@ -175,8 +176,12 @@ def main():
         log("Hint: run `python3 setup_linkedin.py` to (re-)authorize the API.")
 
     # ── Update state ─────────────────────────────────────────────────────────
-    if posted_about and posted_about not in state.get("known_repos", []):
-        state.setdefault("known_repos", []).append(posted_about)
+    # Mark EVERY discovered repo (new + updated) as known so they never
+    # resurface as "new" on the next run, even if we only posted about one.
+    known = set(state.get("known_repos", []))
+    for m in new_repos + updated_repos:
+        known.add(m["path"])
+    state["known_repos"] = sorted(known)
     state["last_run"] = datetime.now().isoformat()
     save_state(state)
 
